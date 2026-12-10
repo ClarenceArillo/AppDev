@@ -16,6 +16,10 @@
              ActivityNotFoundException. Keep the MainActivity entry below as is. -->
 
         <activity
+            android:name=".EventDetailsActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".MainActivity"
             android:exported="true">
             <intent-filter>

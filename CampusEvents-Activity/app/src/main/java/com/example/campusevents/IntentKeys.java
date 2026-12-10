@@ -12,5 +12,8 @@ public final class IntentKeys {
     //   SEATS  → "campus.event.SEATS"
     //   VENUE  → "campus.event.VENUE"
     // Copy the text exactly. The self-check tests send and expect these exact keys.
+    public static final String TITLE = "campus.event.TITLE";
+    public static final String SEATS = "campus.event.SEATS";
+    public static final String VENUE = "campus.event.VENUE";
 
 }

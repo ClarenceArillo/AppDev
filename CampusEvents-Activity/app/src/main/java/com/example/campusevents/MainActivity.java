@@ -36,28 +36,47 @@ public class MainActivity extends AppCompatActivity {
         // TODO 3 (Part C · lab slide 10): get the two input fields from the layout.
         //   Declare EditText eventInput using findViewById(R.id.eventInput).
         //   Declare EditText seatInput using findViewById(R.id.seatInput).
+        EditText eventInput = findViewById(R.id.eventInput);
+        EditText seatInput = findViewById(R.id.seatInput);
 
 
         findViewById(R.id.openDetails).setOnClickListener(v -> {
             // TODO 4 (lab slide 10): read the title from eventInput and trim the spaces.
             //   If it is empty, call eventInput.setError("Enter an event title") and return.
-
+            String title = eventInput.getText().toString().trim();
+            if (title.isEmpty()) {
+                eventInput.setError("Enter an event title");
+                return;
+            }
 
             // TODO 5 (lab slide 11): read seatInput, trim it, and parse it with Integer.parseInt().
             //   Treat a negative number as invalid too.
             //   On any invalid value, call seatInput.setError("Enter a whole number of 0 or more")
             //   and return. Hint: parseInt throws NumberFormatException for blank text and for
             //   numbers larger than 2147483647. Zero seats is valid.
-
+            int seats;
+            try {
+                seats = Integer.parseInt(seatInput.getText().toString().trim());
+                if (seats < 0) {
+                    seatInput.setError("Enter a whole number of 0 or more");
+                    return;
+                }
+            } catch (NumberFormatException e) {
+                seatInput.setError("Enter a whole number of 0 or more");
+                return;
+            }
 
             // TODO 6 (lab slide 11): create an explicit Intent from this Activity to
             //   EventDetailsActivity.class. Add three extras using your IntentKeys constants:
             //   the title as a String, the seats as an int, and VENUE_NAME as a String.
-
+            Intent intent = new Intent(this, EventDetailsActivity.class);
+            intent.putExtra(IntentKeys.TITLE, title);
+            intent.putExtra(IntentKeys.SEATS, seats);
+            intent.putExtra(IntentKeys.VENUE, VENUE_NAME);
 
             // TODO 7 (lab slide 11): call startActivity() with your Intent.
             //   Then delete the placeholder Toast below.
-            Toast.makeText(this, "TODO: open Event Details", Toast.LENGTH_SHORT).show();
+            startActivity(intent);
         });
     }
 }
