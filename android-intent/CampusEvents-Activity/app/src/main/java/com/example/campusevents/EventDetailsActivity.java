@@ -1,4 +1,4 @@
-package com.example.campusevents;
+ package com.example.campusevents;
 
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
